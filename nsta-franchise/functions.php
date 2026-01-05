@@ -2,12 +2,12 @@
 
 /* CUSTOMIZER SAFE MODE — neutralize minify/defer when the Customizer is open */
 add_action('init', function () {
-  if ( is_customize_preview() || isset($_GET['customize_changeset_uuid']) ) {
-    remove_all_filters('script_loader_tag');
-    remove_all_filters('style_loader_tag');
-    remove_all_filters('script_loader_src');
-    remove_all_filters('style_loader_src');
-  }
+    if (is_customize_preview() || isset($_GET['customize_changeset_uuid'])) {
+        remove_all_filters('script_loader_tag');
+        remove_all_filters('style_loader_tag');
+        remove_all_filters('script_loader_src');
+        remove_all_filters('style_loader_src');
+    }
 }, 0);
 
 /**
@@ -22,7 +22,7 @@ function education_center_pro_child_enqueue_styles()
     wp_enqueue_style('education-center-pro-child-style', get_template_directory_uri() . '/style.css');
     wp_enqueue_style('education-center-pro-child-style', get_stylesheet_directory_uri() . '/style.css', array('education-center-pro-style'), $version);
     wp_enqueue_script('education-center-pro-child-custom', get_stylesheet_directory_uri() . '/assets/js/child-custom.js', array('jquery'), $version, true);
-	wp_enqueue_style('education-center-pro-child-custom-style', get_stylesheet_directory_uri() . '/assets/css/custom-style.css', '', $version);
+    wp_enqueue_style('education-center-pro-child-custom-style', get_stylesheet_directory_uri() . '/assets/css/custom-style.css', '', $version);
 }
 add_action('wp_enqueue_scripts', 'education_center_pro_child_enqueue_styles');
 
@@ -95,7 +95,7 @@ function nsta_franchise_customizer_register($wp_customize)
     $wp_customize->add_setting(
         'home_abt_shortcode',
         array(
-            'default'             => '',
+            'default' => '',
             'sanitize_callback' => 'sanitize_text_field'
         )
     );
@@ -105,10 +105,10 @@ function nsta_franchise_customizer_register($wp_customize)
             $wp_customize,
             'home_abt_shortcode',
             array(
-                'label'         => __('Please enter shortcode', 'education-center-pro'),
-                'section'       => 'about_section',
-                'description'   => __('Please generate the shortcode from contact form 7 widget', 'education-center-pro'),
-                'type'          => 'text'
+                'label' => __('Please enter shortcode', 'education-center-pro'),
+                'section' => 'about_section',
+                'description' => __('Please generate the shortcode from contact form 7 widget', 'education-center-pro'),
+                'type' => 'text'
             )
         )
     );
@@ -117,9 +117,9 @@ function nsta_franchise_customizer_register($wp_customize)
     $wp_customize->add_section(
         'block_section',
         array(
-            'title'    => __('Blocks Section', 'education-center-pro'),
+            'title' => __('Blocks Section', 'education-center-pro'),
             'priority' => 100,
-            'panel'    => 'frontpage_settings',
+            'panel' => 'frontpage_settings',
         )
     );
 
@@ -127,7 +127,7 @@ function nsta_franchise_customizer_register($wp_customize)
     $wp_customize->add_setting(
         'block_sec_title',
         array(
-            'default'           => '',
+            'default' => '',
             'sanitize_callback' => 'sanitize_text_field',
         )
     );
@@ -135,16 +135,16 @@ function nsta_franchise_customizer_register($wp_customize)
     $wp_customize->add_control(
         'block_sec_title',
         array(
-            'section'         => 'block_section',
-            'label'           => __('Section Title', 'education-center-pro'),
-            'type'            => 'text',
+            'section' => 'block_section',
+            'label' => __('Section Title', 'education-center-pro'),
+            'type' => 'text',
         )
     );
 
     $wp_customize->add_setting(
         'block_sec_subtitle',
         array(
-            'default'           => '',
+            'default' => '',
             'sanitize_callback' => 'sanitize_text_field',
         )
     );
@@ -152,9 +152,9 @@ function nsta_franchise_customizer_register($wp_customize)
     $wp_customize->add_control(
         'block_sec_subtitle',
         array(
-            'section'         => 'block_section',
-            'label'           => __('Section Subtitle', 'education-center-pro'),
-            'type'            => 'text',
+            'section' => 'block_section',
+            'label' => __('Section Subtitle', 'education-center-pro'),
+            'type' => 'text',
         )
     );
 
@@ -162,7 +162,7 @@ function nsta_franchise_customizer_register($wp_customize)
     $wp_customize->add_setting(
         'block_content',
         array(
-            'default'           => '',
+            'default' => '',
             'sanitize_callback' => 'wp_kses_post',
         )
     );
@@ -170,9 +170,9 @@ function nsta_franchise_customizer_register($wp_customize)
     $wp_customize->add_control(
         'block_content',
         array(
-            'section'         => 'block_section',
-            'label'           => __('Section Description', 'education-center-pro'),
-            'type'            => 'textarea',
+            'section' => 'block_section',
+            'label' => __('Section Description', 'education-center-pro'),
+            'type' => 'textarea',
         )
     );
 
@@ -180,7 +180,7 @@ function nsta_franchise_customizer_register($wp_customize)
     $wp_customize->add_setting(
         'block_viewmore_lbl',
         array(
-            'default'           => __('View More', 'education-center-pro'),
+            'default' => __('View More', 'education-center-pro'),
             'sanitize_callback' => 'sanitize_text_field',
         )
     );
@@ -188,16 +188,16 @@ function nsta_franchise_customizer_register($wp_customize)
     $wp_customize->add_control(
         'block_viewmore_lbl',
         array(
-            'type'            => 'text',
-            'section'         => 'block_section',
-            'label'           => __('View More Text', 'education-center-pro'),
+            'type' => 'text',
+            'section' => 'block_section',
+            'label' => __('View More Text', 'education-center-pro'),
         )
     );
 
     $wp_customize->add_setting(
         'block_viewmore_link',
         array(
-            'default'           => '',
+            'default' => '',
             'sanitize_callback' => 'esc_url_raw',
         )
     );
@@ -205,16 +205,16 @@ function nsta_franchise_customizer_register($wp_customize)
     $wp_customize->add_control(
         'block_viewmore_link',
         array(
-            'label'           => __('View More Link', 'education-center-pro'),
-            'section'         => 'block_section',
-            'type'            => 'text',
+            'label' => __('View More Link', 'education-center-pro'),
+            'section' => 'block_section',
+            'type' => 'text',
         )
     );
 
     $wp_customize->add_setting(
         'block_img_one',
         array(
-            'default'           => '',
+            'default' => '',
             'sanitize_callback' => 'esc_url_raw'
         )
     );
@@ -224,8 +224,8 @@ function nsta_franchise_customizer_register($wp_customize)
             $wp_customize,
             'block_img_one',
             array(
-                'label'      => __('Upload first image', 'education-center-pro'),
-                'section'    => 'block_section',
+                'label' => __('Upload first image', 'education-center-pro'),
+                'section' => 'block_section',
             )
         )
     );
@@ -233,7 +233,7 @@ function nsta_franchise_customizer_register($wp_customize)
     $wp_customize->add_setting(
         'block_img_two',
         array(
-            'default'           => '',
+            'default' => '',
             'sanitize_callback' => 'esc_url_raw'
         )
     );
@@ -243,8 +243,8 @@ function nsta_franchise_customizer_register($wp_customize)
             $wp_customize,
             'block_img_two',
             array(
-                'label'      => __('Upload second image', 'education-center-pro'),
-                'section'    => 'block_section',
+                'label' => __('Upload second image', 'education-center-pro'),
+                'section' => 'block_section',
             )
         )
     );
@@ -252,7 +252,7 @@ function nsta_franchise_customizer_register($wp_customize)
     $wp_customize->add_setting(
         'block_img_three',
         array(
-            'default'           => '',
+            'default' => '',
             'sanitize_callback' => 'esc_url_raw'
         )
     );
@@ -262,8 +262,8 @@ function nsta_franchise_customizer_register($wp_customize)
             $wp_customize,
             'block_img_three',
             array(
-                'label'      => __('Upload third image', 'education-center-pro'),
-                'section'    => 'block_section',
+                'label' => __('Upload third image', 'education-center-pro'),
+                'section' => 'block_section',
             )
         )
     );
@@ -272,9 +272,9 @@ function nsta_franchise_customizer_register($wp_customize)
     $wp_customize->add_section(
         'services_section',
         array(
-            'title'    => __('Services Section', 'education-center-pro'),
+            'title' => __('Services Section', 'education-center-pro'),
             'priority' => 100,
-            'panel'    => 'frontpage_settings',
+            'panel' => 'frontpage_settings',
         )
     );
 
@@ -282,7 +282,7 @@ function nsta_franchise_customizer_register($wp_customize)
     $wp_customize->add_setting(
         'services_title',
         array(
-            'default'           => '',
+            'default' => '',
             'sanitize_callback' => 'sanitize_text_field',
         )
     );
@@ -290,16 +290,16 @@ function nsta_franchise_customizer_register($wp_customize)
     $wp_customize->add_control(
         'services_title',
         array(
-            'section'         => 'services_section',
-            'label'           => __('Section Title', 'education-center-pro'),
-            'type'            => 'text',
+            'section' => 'services_section',
+            'label' => __('Section Title', 'education-center-pro'),
+            'type' => 'text',
         )
     );
 
     $wp_customize->add_setting(
         'services_subtitle',
         array(
-            'default'           => '',
+            'default' => '',
             'sanitize_callback' => 'sanitize_text_field',
         )
     );
@@ -307,9 +307,9 @@ function nsta_franchise_customizer_register($wp_customize)
     $wp_customize->add_control(
         'services_subtitle',
         array(
-            'section'         => 'services_section',
-            'label'           => __('Section Subtitle', 'education-center-pro'),
-            'type'            => 'text',
+            'section' => 'services_section',
+            'label' => __('Section Subtitle', 'education-center-pro'),
+            'type' => 'text',
         )
     );
 
@@ -318,7 +318,7 @@ function nsta_franchise_customizer_register($wp_customize)
             $wp_customize,
             'services_repeater',
             array(
-                'default'           => '',
+                'default' => '',
                 'sanitize_callback' => array('Education_Center_Pro_Control_Repeater_Setting', 'sanitize_repeater_setting'),
             )
         )
@@ -330,27 +330,27 @@ function nsta_franchise_customizer_register($wp_customize)
             'services_repeater',
             array(
                 'section' => 'services_section',
-                'label'      => __('Add Services', 'education-center-pro'),
-                'fields'  => array(
+                'label' => __('Add Services', 'education-center-pro'),
+                'fields' => array(
                     'image' => array(
-                        'type'    => 'image',
-                        'label'   => __('Upload/Select Image', 'education-center-pro'),
+                        'type' => 'image',
+                        'label' => __('Upload/Select Image', 'education-center-pro'),
                     ),
                     'title' => array(
-                        'type'    => 'text',
-                        'label'   => __('Enter Title', 'education-center-pro'),
+                        'type' => 'text',
+                        'label' => __('Enter Title', 'education-center-pro'),
                     ),
                     'content' => array(
-                        'type'    => 'textarea',
-                        'label'   => __('Enter content', 'education-center-pro'),
+                        'type' => 'textarea',
+                        'label' => __('Enter content', 'education-center-pro'),
                     ),
                     'label' => array(
-                        'type'    => 'text',
-                        'label'   => __('Enter Button Label', 'education-center-pro'),
+                        'type' => 'text',
+                        'label' => __('Enter Button Label', 'education-center-pro'),
                     ),
                     'link' => array(
-                        'type'    => 'text',
-                        'label'   => __('Enter Button link', 'education-center-pro'),
+                        'type' => 'text',
+                        'label' => __('Enter Button link', 'education-center-pro'),
                     ),
                 ),
                 'row_label' => array(
@@ -365,9 +365,9 @@ function nsta_franchise_customizer_register($wp_customize)
     $wp_customize->add_section(
         'cta_two_section',
         array(
-            'title'    => __('CTA two Section', 'education-center-pro'),
+            'title' => __('CTA two Section', 'education-center-pro'),
             'priority' => 100,
-            'panel'    => 'frontpage_settings',
+            'panel' => 'frontpage_settings',
         )
     );
 
@@ -375,7 +375,7 @@ function nsta_franchise_customizer_register($wp_customize)
     $wp_customize->add_setting(
         'cta_two_title',
         array(
-            'default'           => '',
+            'default' => '',
             'sanitize_callback' => 'sanitize_text_field',
         )
     );
@@ -383,9 +383,9 @@ function nsta_franchise_customizer_register($wp_customize)
     $wp_customize->add_control(
         'cta_two_title',
         array(
-            'section'         => 'cta_two_section',
-            'label'           => __('Section Title', 'education-center-pro'),
-            'type'            => 'text',
+            'section' => 'cta_two_section',
+            'label' => __('Section Title', 'education-center-pro'),
+            'type' => 'text',
         )
     );
 
@@ -393,7 +393,7 @@ function nsta_franchise_customizer_register($wp_customize)
     $wp_customize->add_setting(
         'cta_two_content',
         array(
-            'default'           => '',
+            'default' => '',
             'sanitize_callback' => 'wp_kses_post',
         )
     );
@@ -401,34 +401,34 @@ function nsta_franchise_customizer_register($wp_customize)
     $wp_customize->add_control(
         'cta_two_content',
         array(
-            'section'         => 'cta_two_section',
-            'label'           => __('Section Content', 'education-center-pro'),
-            'type'            => 'textarea',
+            'section' => 'cta_two_section',
+            'label' => __('Section Content', 'education-center-pro'),
+            'type' => 'textarea',
         )
     );
 
     $wp_customize->add_setting(
         'cta_two_btn_lbl',
         array(
-            'default'           => __('Enroll Now', 'education-center-pro'),
+            'default' => __('Enroll Now', 'education-center-pro'),
             'sanitize_callback' => 'sanitize_text_field',
-            'transport'            => 'postMessage',
+            'transport' => 'postMessage',
         )
     );
 
     $wp_customize->add_control(
         'cta_two_btn_lbl',
         array(
-            'label'             => __('Button Label', 'education-center-pro'),
-            'section'           => 'cta_two_section',
-            'type'              => 'text',
+            'label' => __('Button Label', 'education-center-pro'),
+            'section' => 'cta_two_section',
+            'type' => 'text',
         )
     );
 
     $wp_customize->add_setting(
         'cta_two_btn_link',
         array(
-            'default'           => '#',
+            'default' => '#',
             'sanitize_callback' => 'esc_url_raw',
         )
     );
@@ -436,16 +436,16 @@ function nsta_franchise_customizer_register($wp_customize)
     $wp_customize->add_control(
         'cta_two_btn_link',
         array(
-            'label'           => __('Button Link', 'education-center-pro'),
-            'section'         => 'cta_two_section',
-            'type'            => 'text',
+            'label' => __('Button Link', 'education-center-pro'),
+            'section' => 'cta_two_section',
+            'type' => 'text',
         )
     );
 
     $wp_customize->add_setting(
         'cta_two_new_tab',
         array(
-            'default'           => false,
+            'default' => false,
             'sanitize_callback' => 'education_center_pro_sanitize_checkbox'
         )
     );
@@ -455,8 +455,8 @@ function nsta_franchise_customizer_register($wp_customize)
             $wp_customize,
             'cta_two_new_tab',
             array(
-                'section'     => 'cta_two_section',
-                'label'       => __('Enable to open link in a new tab', 'education-center-pro'),
+                'section' => 'cta_two_section',
+                'label' => __('Enable to open link in a new tab', 'education-center-pro'),
             )
         )
     );
@@ -464,9 +464,9 @@ function nsta_franchise_customizer_register($wp_customize)
     $wp_customize->add_section(
         'cta_three_section',
         array(
-            'title'    => __('CTA three Section', 'education-center-pro'),
+            'title' => __('CTA three Section', 'education-center-pro'),
             'priority' => 100,
-            'panel'    => 'frontpage_settings',
+            'panel' => 'frontpage_settings',
         )
     );
 
@@ -474,7 +474,7 @@ function nsta_franchise_customizer_register($wp_customize)
     $wp_customize->add_setting(
         'cta_three_title',
         array(
-            'default'           => '',
+            'default' => '',
             'sanitize_callback' => 'sanitize_text_field',
         )
     );
@@ -482,9 +482,9 @@ function nsta_franchise_customizer_register($wp_customize)
     $wp_customize->add_control(
         'cta_three_title',
         array(
-            'section'         => 'cta_three_section',
-            'label'           => __('Section Title', 'education-center-pro'),
-            'type'            => 'text',
+            'section' => 'cta_three_section',
+            'label' => __('Section Title', 'education-center-pro'),
+            'type' => 'text',
         )
     );
 
@@ -492,7 +492,7 @@ function nsta_franchise_customizer_register($wp_customize)
     $wp_customize->add_setting(
         'cta_three_content',
         array(
-            'default'           => '',
+            'default' => '',
             'sanitize_callback' => 'wp_kses_post',
         )
     );
@@ -500,34 +500,34 @@ function nsta_franchise_customizer_register($wp_customize)
     $wp_customize->add_control(
         'cta_three_content',
         array(
-            'section'         => 'cta_three_section',
-            'label'           => __('Section Content', 'education-center-pro'),
-            'type'            => 'textarea',
+            'section' => 'cta_three_section',
+            'label' => __('Section Content', 'education-center-pro'),
+            'type' => 'textarea',
         )
     );
 
     $wp_customize->add_setting(
         'cta_three_btn_lbl',
         array(
-            'default'           => __('Enroll Now', 'education-center-pro'),
+            'default' => __('Enroll Now', 'education-center-pro'),
             'sanitize_callback' => 'sanitize_text_field',
-            'transport'            => 'postMessage',
+            'transport' => 'postMessage',
         )
     );
 
     $wp_customize->add_control(
         'cta_three_btn_lbl',
         array(
-            'label'             => __('Button Label', 'education-center-pro'),
-            'section'           => 'cta_three_section',
-            'type'              => 'text',
+            'label' => __('Button Label', 'education-center-pro'),
+            'section' => 'cta_three_section',
+            'type' => 'text',
         )
     );
 
     $wp_customize->add_setting(
         'cta_three_btn_link',
         array(
-            'default'           => '#',
+            'default' => '#',
             'sanitize_callback' => 'esc_url_raw',
         )
     );
@@ -535,16 +535,16 @@ function nsta_franchise_customizer_register($wp_customize)
     $wp_customize->add_control(
         'cta_three_btn_link',
         array(
-            'label'           => __('Button Link', 'education-center-pro'),
-            'section'         => 'cta_three_section',
-            'type'            => 'text',
+            'label' => __('Button Link', 'education-center-pro'),
+            'section' => 'cta_three_section',
+            'type' => 'text',
         )
     );
 
     $wp_customize->add_setting(
         'cta_two_new_tab',
         array(
-            'default'           => false,
+            'default' => false,
             'sanitize_callback' => 'education_center_pro_sanitize_checkbox'
         )
     );
@@ -554,8 +554,8 @@ function nsta_franchise_customizer_register($wp_customize)
             $wp_customize,
             'cta_two_new_tab',
             array(
-                'section'     => 'cta_three_section',
-                'label'       => __('Enable to open link in a new tab', 'education-center-pro'),
+                'section' => 'cta_three_section',
+                'label' => __('Enable to open link in a new tab', 'education-center-pro'),
             )
         )
     );
@@ -564,9 +564,9 @@ function nsta_franchise_customizer_register($wp_customize)
     $wp_customize->add_section(
         'featured_two_section',
         array(
-            'title'    => __('Featured Two Section', 'education-center-pro'),
+            'title' => __('Featured Two Section', 'education-center-pro'),
             'priority' => 120,
-            'panel'    => 'frontpage_settings',
+            'panel' => 'frontpage_settings',
         )
     );
 
@@ -574,7 +574,7 @@ function nsta_franchise_customizer_register($wp_customize)
     $wp_customize->add_setting(
         'featured_two_title',
         array(
-            'default'           => '',
+            'default' => '',
             'sanitize_callback' => 'sanitize_text_field',
         )
     );
@@ -582,9 +582,9 @@ function nsta_franchise_customizer_register($wp_customize)
     $wp_customize->add_control(
         'featured_two_title',
         array(
-            'section'         => 'featured_two_section',
-            'label'           => __('Section Title', 'education-center-pro'),
-            'type'            => 'text',
+            'section' => 'featured_two_section',
+            'label' => __('Section Title', 'education-center-pro'),
+            'type' => 'text',
         )
     );
 
@@ -592,7 +592,7 @@ function nsta_franchise_customizer_register($wp_customize)
     $wp_customize->add_setting(
         'featured_two_subtitle',
         array(
-            'default'           => '',
+            'default' => '',
             'sanitize_callback' => 'sanitize_text_field',
         )
     );
@@ -600,9 +600,9 @@ function nsta_franchise_customizer_register($wp_customize)
     $wp_customize->add_control(
         'featured_two_subtitle',
         array(
-            'section'         => 'featured_two_section',
-            'label'           => __('Section Subtitle', 'education-center-pro'),
-            'type'            => 'text',
+            'section' => 'featured_two_section',
+            'label' => __('Section Subtitle', 'education-center-pro'),
+            'type' => 'text',
         )
     );
 
@@ -610,7 +610,7 @@ function nsta_franchise_customizer_register($wp_customize)
     $wp_customize->add_setting(
         'featured_two_content',
         array(
-            'default'           => '',
+            'default' => '',
             'sanitize_callback' => 'wp_kses_post',
         )
     );
@@ -618,16 +618,16 @@ function nsta_franchise_customizer_register($wp_customize)
     $wp_customize->add_control(
         'featured_two_content',
         array(
-            'section'         => 'featured_two_section',
-            'label'           => __('Section Description', 'education-center-pro'),
-            'type'            => 'textarea',
+            'section' => 'featured_two_section',
+            'label' => __('Section Description', 'education-center-pro'),
+            'type' => 'textarea',
         )
     );
 
     $wp_customize->add_setting(
         'featured_two_img',
         array(
-            'default'             => '',
+            'default' => '',
             'sanitize_callback' => 'esc_url_raw'
         )
     );
@@ -637,8 +637,8 @@ function nsta_franchise_customizer_register($wp_customize)
             $wp_customize,
             'featured_two_img',
             array(
-                'label'      => __('Upload an image', 'education-center-pro'),
-                'section'    => 'featured_two_section',
+                'label' => __('Upload an image', 'education-center-pro'),
+                'section' => 'featured_two_section',
             )
         )
     );
@@ -646,7 +646,7 @@ function nsta_franchise_customizer_register($wp_customize)
     $wp_customize->add_setting(
         'featured_two_btn',
         array(
-            'default'           => '',
+            'default' => '',
             'sanitize_callback' => 'sanitize_text_field',
         )
     );
@@ -654,16 +654,16 @@ function nsta_franchise_customizer_register($wp_customize)
     $wp_customize->add_control(
         'featured_two_btn',
         array(
-            'type'            => 'text',
-            'section'         => 'featured_two_section',
-            'label'           => __('View More Text', 'education-center-pro'),
+            'type' => 'text',
+            'section' => 'featured_two_section',
+            'label' => __('View More Text', 'education-center-pro'),
         )
     );
 
     $wp_customize->add_setting(
         'featured_two_btn_link',
         array(
-            'default'           => '',
+            'default' => '',
             'sanitize_callback' => 'esc_url_raw',
         )
     );
@@ -671,16 +671,16 @@ function nsta_franchise_customizer_register($wp_customize)
     $wp_customize->add_control(
         'featured_two_btn_link',
         array(
-            'label'           => __('View More Link', 'education-center-pro'),
-            'section'         => 'featured_two_section',
-            'type'            => 'text',
+            'label' => __('View More Link', 'education-center-pro'),
+            'section' => 'featured_two_section',
+            'type' => 'text',
         )
     );
 
     $wp_customize->add_setting(
         'featured_two_caption_align',
         array(
-            'default'           => 'right-align',
+            'default' => 'right-align',
             'sanitize_callback' => 'education_center_pro_sanitize_radio',
         )
     );
@@ -690,10 +690,10 @@ function nsta_franchise_customizer_register($wp_customize)
             $wp_customize,
             'featured_two_caption_align',
             array(
-                'label'   => esc_html__('Image Alignment', 'education-center-pro'),
+                'label' => esc_html__('Image Alignment', 'education-center-pro'),
                 'section' => 'featured_two_section',
                 'choices' => array(
-                    'left-align'  => esc_html__('Left', 'education-center-pro'),
+                    'left-align' => esc_html__('Left', 'education-center-pro'),
                     'right-align' => esc_html__('Right', 'education-center-pro')
                 ),
             )
@@ -703,7 +703,7 @@ function nsta_franchise_customizer_register($wp_customize)
     $wp_customize->add_setting(
         'instructor_select',
         array(
-            'default'            => '',
+            'default' => '',
             'sanitize_callback' => 'education_center_pro_sanitize_select'
         )
     );
@@ -713,11 +713,11 @@ function nsta_franchise_customizer_register($wp_customize)
             $wp_customize,
             'instructor_select',
             array(
-                'label'              => esc_html__('Select Instructors', 'education-center-pro'),
-                'description'     => esc_html__('Maximum number of instructors to be shown is 4', 'education-center-pro'),
-                'section'         => 'instructors_section',
-                'choices'         => education_center_pro_get_posts('ecp-team', false),
-                'multiple'        => 4,
+                'label' => esc_html__('Select Instructors', 'education-center-pro'),
+                'description' => esc_html__('Maximum number of instructors to be shown is 4', 'education-center-pro'),
+                'section' => 'instructors_section',
+                'choices' => education_center_pro_get_posts('ecp-team', false),
+                'multiple' => 4,
             )
         )
     );
@@ -725,7 +725,7 @@ function nsta_franchise_customizer_register($wp_customize)
     $wp_customize->add_setting(
         'instructor_btn_lbl',
         array(
-            'default'           => __('Learn More', 'education-center-pro'),
+            'default' => __('Learn More', 'education-center-pro'),
             'sanitize_callback' => 'sanitize_text_field',
         )
     );
@@ -733,16 +733,16 @@ function nsta_franchise_customizer_register($wp_customize)
     $wp_customize->add_control(
         'instructor_btn_lbl',
         array(
-            'type'            => 'text',
-            'section'         => 'instructors_section',
-            'label'           => __('Learn More Text', 'education-center-pro'),
+            'type' => 'text',
+            'section' => 'instructors_section',
+            'label' => __('Learn More Text', 'education-center-pro'),
         )
     );
 
     $wp_customize->add_setting(
         'instructor_btn_link',
         array(
-            'default'           => '#',
+            'default' => '#',
             'sanitize_callback' => 'esc_url_raw',
         )
     );
@@ -750,9 +750,9 @@ function nsta_franchise_customizer_register($wp_customize)
     $wp_customize->add_control(
         'instructor_btn_link',
         array(
-            'label'           => __('Learn More Link', 'education-center-pro'),
-            'section'         => 'instructors_section',
-            'type'            => 'text',
+            'label' => __('Learn More Link', 'education-center-pro'),
+            'section' => 'instructors_section',
+            'type' => 'text',
         )
     );
 
@@ -760,7 +760,7 @@ function nsta_franchise_customizer_register($wp_customize)
     $wp_customize->add_setting(
         'instructor_content',
         array(
-            'default'           => '',
+            'default' => '',
             'sanitize_callback' => 'wp_kses_post',
         )
     );
@@ -768,16 +768,16 @@ function nsta_franchise_customizer_register($wp_customize)
     $wp_customize->add_control(
         'instructor_content',
         array(
-            'section'         => 'instructors_section',
-            'label'           => __('Section Description', 'education-center-pro'),
-            'type'            => 'textarea',
+            'section' => 'instructors_section',
+            'label' => __('Section Description', 'education-center-pro'),
+            'type' => 'textarea',
         )
     );
 
     $wp_customize->add_setting(
         'post_page_image',
         array(
-            'default'             => '',
+            'default' => '',
             'sanitize_callback' => 'esc_url_raw'
         )
     );
@@ -787,9 +787,9 @@ function nsta_franchise_customizer_register($wp_customize)
             $wp_customize,
             'post_page_image',
             array(
-                'label'      => __('Upload Featured image for posts page', 'education-center-pro'),
+                'label' => __('Upload Featured image for posts page', 'education-center-pro'),
                 'description' => __('This section is for post page section', 'education-center-pro'),
-                'section'    => 'misc_settings',
+                'section' => 'misc_settings',
             )
         )
     );
@@ -797,7 +797,7 @@ function nsta_franchise_customizer_register($wp_customize)
     $wp_customize->add_setting(
         'archive_page_image',
         array(
-            'default'             => '',
+            'default' => '',
             'sanitize_callback' => 'esc_url_raw'
         )
     );
@@ -807,9 +807,9 @@ function nsta_franchise_customizer_register($wp_customize)
             $wp_customize,
             'archive_page_image',
             array(
-                'label'      => __('Upload Featured image for author page', 'education-center-pro'),
+                'label' => __('Upload Featured image for author page', 'education-center-pro'),
                 'description' => __('This section is for author section', 'education-center-pro'),
-                'section'    => 'misc_settings',
+                'section' => 'misc_settings',
             )
         )
     );
@@ -817,7 +817,7 @@ function nsta_franchise_customizer_register($wp_customize)
     $wp_customize->add_setting(
         'events_archive_image',
         array(
-            'default'             => '',
+            'default' => '',
             'sanitize_callback' => 'esc_url_raw'
         )
     );
@@ -827,9 +827,9 @@ function nsta_franchise_customizer_register($wp_customize)
             $wp_customize,
             'events_archive_image',
             array(
-                'label'      => __('Upload Featured image for events archive page', 'education-center-pro'),
+                'label' => __('Upload Featured image for events archive page', 'education-center-pro'),
                 'description' => __('This section is for events page section', 'education-center-pro'),
-                'section'    => 'misc_settings',
+                'section' => 'misc_settings',
             )
         )
     );
@@ -837,7 +837,7 @@ function nsta_franchise_customizer_register($wp_customize)
     $wp_customize->add_setting(
         'search_page_img',
         array(
-            'default'             => '',
+            'default' => '',
             'sanitize_callback' => 'esc_url_raw'
         )
     );
@@ -847,9 +847,9 @@ function nsta_franchise_customizer_register($wp_customize)
             $wp_customize,
             'search_page_img',
             array(
-                'label'      => __('Upload Featured image for search page', 'education-center-pro'),
+                'label' => __('Upload Featured image for search page', 'education-center-pro'),
                 'description' => __('This section is for events page section', 'education-center-pro'),
-                'section'    => 'misc_settings',
+                'section' => 'misc_settings',
             )
         )
     );
@@ -858,7 +858,7 @@ function nsta_franchise_customizer_register($wp_customize)
     $wp_customize->add_setting(
         'course_archive_page_img',
         array(
-            'default'             => '',
+            'default' => '',
             'sanitize_callback' => 'esc_url_raw'
         )
     );
@@ -868,9 +868,9 @@ function nsta_franchise_customizer_register($wp_customize)
             $wp_customize,
             'course_archive_page_img',
             array(
-                'label'      => __('Upload Featured image', 'education-center-pro'),
+                'label' => __('Upload Featured image', 'education-center-pro'),
                 'description' => __('This section is for courses archive page section', 'education-center-pro'),
-                'section'    => 'misc_settings',
+                'section' => 'misc_settings',
             )
         )
     );
@@ -878,7 +878,7 @@ function nsta_franchise_customizer_register($wp_customize)
     $wp_customize->add_setting(
         'courses_form_shortcode',
         array(
-            'default'           => '',
+            'default' => '',
             'sanitize_callback' => 'sanitize_text_field',
         )
     );
@@ -886,10 +886,10 @@ function nsta_franchise_customizer_register($wp_customize)
     $wp_customize->add_control(
         'courses_form_shortcode',
         array(
-            'section'           => 'misc_settings',
-            'label'             => __('Courses Form Shortcode', 'education-center-pro'),
-            'description'       => __('Please generate the shortcode from contact form 7 widget', 'education-center-pro'),
-            'type'              => 'text',
+            'section' => 'misc_settings',
+            'label' => __('Courses Form Shortcode', 'education-center-pro'),
+            'description' => __('Please generate the shortcode from contact form 7 widget', 'education-center-pro'),
+            'type' => 'text',
         )
     );
     // -----------------------------------Ayush--------------------------------------------------------------
@@ -908,7 +908,7 @@ function nsta_franchise_customizer_register($wp_customize)
     $wp_customize->add_setting(
         'nsta_franchise_gallery_post',
         array(
-            'default'            => '',
+            'default' => '',
             'sanitize_callback' => 'education_center_pro_sanitize_select'
         )
     );
@@ -918,10 +918,10 @@ function nsta_franchise_customizer_register($wp_customize)
             $wp_customize,
             'nsta_franchise_gallery_post',
             array(
-                'label'       => __('Select Gallery Post/Page', 'education-center-pro'),
+                'label' => __('Select Gallery Post/Page', 'education-center-pro'),
                 'description' => __('To create a gallery, create a post or page. Add a gallery in the text editor by clicking on Add Media. Select the created post or page from the dropdown below.', 'education-center-pro'),
-                'section'     => 'nsta_franchise_gallery_settings',
-                'choices'     => education_center_pro_get_posts(array('post', 'page')),
+                'section' => 'nsta_franchise_gallery_settings',
+                'choices' => education_center_pro_get_posts(array('post', 'page')),
             )
         )
     );
@@ -930,7 +930,7 @@ function nsta_franchise_customizer_register($wp_customize)
     $wp_customize->add_setting(
         'nsta_franchise_gallery_as_slider',
         array(
-            'default'           => true,
+            'default' => true,
             'sanitize_callback' => 'education_center_pro_sanitize_checkbox',
         )
     );
@@ -940,8 +940,8 @@ function nsta_franchise_customizer_register($wp_customize)
             $wp_customize,
             'nsta_franchise_gallery_as_slider',
             array(
-                'section'     => 'nsta_franchise_gallery_settings',
-                'label'       => __('Gallery as slider?', 'education-center-pro'),
+                'section' => 'nsta_franchise_gallery_settings',
+                'label' => __('Gallery as slider?', 'education-center-pro'),
                 'description' => __('Enable to make slider gallery same as in free theme.', 'education-center-pro'),
             )
         )
@@ -952,16 +952,16 @@ function nsta_franchise_customizer_register($wp_customize)
     $wp_customize->add_section(
         'partner_two_sec_home',
         array(
-            'title'         => esc_html__('Partner Two Section', 'education-center-pro'),
-            'priority'      => 150,
-            'panel'         => 'frontpage_settings'
+            'title' => esc_html__('Partner Two Section', 'education-center-pro'),
+            'priority' => 150,
+            'panel' => 'frontpage_settings'
         )
     );
 
     $wp_customize->add_setting(
         'partner_two_title_home',
         array(
-            'default'           => __('Our Trusted Partners', 'education-center-pro'),
+            'default' => __('Our Trusted Partners', 'education-center-pro'),
             'sanitize_callback' => 'sanitize_text_field',
         )
     );
@@ -969,16 +969,16 @@ function nsta_franchise_customizer_register($wp_customize)
     $wp_customize->add_control(
         'partner_two_title_home',
         array(
-            'section'           => 'partner_two_sec_home',
-            'label'             => __('Section Title', 'education-center-pro'),
-            'type'              => 'text',
+            'section' => 'partner_two_sec_home',
+            'label' => __('Section Title', 'education-center-pro'),
+            'type' => 'text',
         )
     );
 
     $wp_customize->add_setting(
         'partner_two_subtitle_home',
         array(
-            'default'           => __('PARTNERS', 'education-center-pro'),
+            'default' => __('PARTNERS', 'education-center-pro'),
             'sanitize_callback' => 'sanitize_text_field',
         )
     );
@@ -986,9 +986,9 @@ function nsta_franchise_customizer_register($wp_customize)
     $wp_customize->add_control(
         'partner_two_subtitle_home',
         array(
-            'section'           => 'partner_two_sec_home',
-            'label'             => __('Section Subtitle', 'education-center-pro'),
-            'type'              => 'text',
+            'section' => 'partner_two_sec_home',
+            'label' => __('Section Subtitle', 'education-center-pro'),
+            'type' => 'text',
         )
     );
 
@@ -997,7 +997,7 @@ function nsta_franchise_customizer_register($wp_customize)
             $wp_customize,
             'partner_two_repeater_home',
             array(
-                'default'           => '',
+                'default' => '',
                 'sanitize_callback' => array('Education_Center_Pro_Control_Repeater_Setting', 'sanitize_repeater_setting'),
             )
         )
@@ -1009,19 +1009,19 @@ function nsta_franchise_customizer_register($wp_customize)
             'partner_two_repeater_home',
             array(
                 'section' => 'partner_two_sec_home',
-                'label'      => __('Sponsors', 'education-center-pro'),
-                'fields'  => array(
+                'label' => __('Sponsors', 'education-center-pro'),
+                'fields' => array(
                     'image' => array(
-                        'type'    => 'image',
-                        'label'   => __('Select Image', 'education-center-pro'),
+                        'type' => 'image',
+                        'label' => __('Select Image', 'education-center-pro'),
                     ),
                     'link' => array(
-                        'type'    => 'url',
-                        'label'   => __('Link', 'education-center-pro'),
+                        'type' => 'url',
+                        'label' => __('Link', 'education-center-pro'),
                         'description' => __('Example: https://facebook.com', 'education-center-pro'),
                     ),
-                    'new_tab'  => array(
-                        'type'  => 'checkbox',
+                    'new_tab' => array(
+                        'type' => 'checkbox',
                         'label' => __('Enable to open link in a new tab', 'education-center-pro'),
                     ),
                 ),
@@ -1037,26 +1037,26 @@ function nsta_franchise_customizer_register($wp_customize)
     $wp_customize->add_setting(
         'courses_tab_label',
         array(
-            'default'           => '',
+            'default' => '',
             'sanitize_callback' => 'sanitize_text_field',
-            'transport'            => 'postMessage',
+            'transport' => 'postMessage',
         )
     );
 
     $wp_customize->add_control(
         'courses_tab_label',
         array(
-            'type'            => 'text',
-            'section'         => 'featured_courses_section',
-            'label'           => __('Courses Tab Label', 'education-center-pro'),
-            'priority'        => 20
+            'type' => 'text',
+            'section' => 'featured_courses_section',
+            'label' => __('Courses Tab Label', 'education-center-pro'),
+            'priority' => 20
         )
     );
 
     $wp_customize->add_setting(
         'courses_tab_link',
         array(
-            'default'           => '',
+            'default' => '',
             'sanitize_callback' => 'esc_url_raw',
         )
     );
@@ -1064,10 +1064,10 @@ function nsta_franchise_customizer_register($wp_customize)
     $wp_customize->add_control(
         'courses_tab_link',
         array(
-            'label'           => __('Courses Tab Link', 'education-center-pro'),
-            'section'         => 'featured_courses_section',
-            'type'            => 'text',
-            'priority'        => 25
+            'label' => __('Courses Tab Link', 'education-center-pro'),
+            'section' => 'featured_courses_section',
+            'type' => 'text',
+            'priority' => 25
         )
     );
 
@@ -1075,7 +1075,7 @@ function nsta_franchise_customizer_register($wp_customize)
     $wp_customize->add_setting(
         'courses_new_tab',
         array(
-            'default'           => false,
+            'default' => false,
             'sanitize_callback' => 'education_center_pro_sanitize_checkbox'
         )
     );
@@ -1085,9 +1085,9 @@ function nsta_franchise_customizer_register($wp_customize)
             $wp_customize,
             'courses_new_tab',
             array(
-                'section'     => 'featured_courses_section',
-                'label'       => __('Enable to open link in a new tab', 'education-center-pro'),
-                'priority'    => 30
+                'section' => 'featured_courses_section',
+                'label' => __('Enable to open link in a new tab', 'education-center-pro'),
+                'priority' => 30
             )
         )
     );
@@ -1099,31 +1099,32 @@ add_action('customize_register', 'nsta_franchise_customizer_register');
  */
 function education_center_pro_top_wrapper()
 {
-    $page_for_posts_id      = get_option('page_for_posts');
-    $page_for_posts_obj     = get_post($page_for_posts_id);
-    $current_category       = get_queried_object();
-    $archive_page_img       = get_theme_mod('archive_page_image');
-    $post_thumbnail_id      = get_term_meta($current_category->term_id, 'category-image-id', true);
-    $course_thumbnail_id    = get_term_meta($current_category->term_id, 'thumbnail_id', true);
-    $page                   = get_page_by_title($current_category->name);
+    $page_for_posts_id = get_option('page_for_posts');
+    $page_for_posts_obj = get_post($page_for_posts_id);
+    $current_category = get_queried_object();
+    $archive_page_img = get_theme_mod('archive_page_image');
+    $post_thumbnail_id = get_term_meta($current_category->term_id, 'category-image-id', true);
+    $course_thumbnail_id = get_term_meta($current_category->term_id, 'thumbnail_id', true);
+    $page = get_page_by_title($current_category->name);
 
-    $archive_events_img     = get_theme_mod('events_archive_image');
-    $search_img             = get_theme_mod('search_page_img');
-    $course_img             = get_theme_mod('course_archive_page_img');
+    $archive_events_img = get_theme_mod('events_archive_image');
+    $search_img = get_theme_mod('search_page_img');
+    $course_img = get_theme_mod('course_archive_page_img');
 
 
     if (get_post_type() === 'courses' && !is_archive()) {
-        $archive_img        = get_the_post_thumbnail_url($page->ID);
+        $archive_img = get_the_post_thumbnail_url($page->ID);
     } elseif (get_post_type() === 'post') {
-        $archive_img        = wp_get_attachment_image_url($post_thumbnail_id, 'full');
+        $archive_img = wp_get_attachment_image_url($post_thumbnail_id, 'full');
     } elseif (get_post_type() === 'courses' && is_archive()) {
-        $archive_img        = wp_get_attachment_image_url($course_thumbnail_id, 'full');
-    };
+        $archive_img = wp_get_attachment_image_url($course_thumbnail_id, 'full');
+    }
+    ;
 
-    $post_page_img          = get_theme_mod('post_page_image');
-    $banner_img             = get_post_meta(get_the_ID(), 'post_banner_img', true);
-    $banner_img             = explode(',', $banner_img);
-    $first_img              = $banner_img[0];
+    $post_page_img = get_theme_mod('post_page_image');
+    $banner_img = get_post_meta(get_the_ID(), 'post_banner_img', true);
+    $banner_img = explode(',', $banner_img);
+    $first_img = $banner_img[0];
     $classes = get_body_class();
 
     if (!empty($first_img) && is_singular()) {
@@ -1156,7 +1157,7 @@ function education_center_pro_top_wrapper()
                             <?php printf(esc_html('Search Results For %s', 'education_center_pro'), get_search_query()); ?>
                         </h1>
                     </header>
-                <?php
+                    <?php
                 } elseif (is_archive()) {
                     if (is_author() || is_category() || is_archive('courses')) {
                         the_archive_title('<h1 class="page-title">', '</h1>');
@@ -1193,10 +1194,10 @@ function education_center_pro_top_wrapper()
 
 function education_center_pro_instructor_section($title, $subtitle, $instructor_no)
 {
-    $instructor_btn     = get_theme_mod('instructor_btn_lbl', __('Learn More', 'education-center-pro'));
-    $instructor_link    = get_theme_mod('instructor_btn_link', '#');
-    $content            = get_theme_mod('instructor_content');
-    $instructors        = get_theme_mod('instructor_select');
+    $instructor_btn = get_theme_mod('instructor_btn_lbl', __('Learn More', 'education-center-pro'));
+    $instructor_link = get_theme_mod('instructor_btn_link', '#');
+    $content = get_theme_mod('instructor_content');
+    $instructors = get_theme_mod('instructor_select');
     ?>
     <section class="team" id="instructor-section">
         <div class="container">
@@ -1204,29 +1205,33 @@ function education_center_pro_instructor_section($title, $subtitle, $instructor_
                 <div class="team-wrapper">
                     <div class="team-left">
                         <div class="section-header">
-                            <?php if ($subtitle) echo '<span class="section-header__info">' . esc_html($subtitle) . '</span>';
-                            if ($title) echo '<h2 class="section-header__title">' . esc_html($title) . '</h2>';
-                            if ($content) echo '<span class="content">' . wp_kses_post(wpautop($content)) . '</span>'; ?>
+                            <?php if ($subtitle)
+                                echo '<span class="section-header__info">' . esc_html($subtitle) . '</span>';
+                            if ($title)
+                                echo '<h2 class="section-header__title">' . esc_html($title) . '</h2>';
+                            if ($content)
+                                echo '<span class="content">' . wp_kses_post(wpautop($content)) . '</span>'; ?>
                         </div>
-                        <?php if ($instructor_btn && $instructor_link) echo '<a href="' . esc_url($instructor_link) . '" class="btn btn-lg btn-primary">' . esc_html($instructor_btn) . '<span class="btn-arrow"></span></a>'; ?>
+                        <?php if ($instructor_btn && $instructor_link)
+                            echo '<a href="' . esc_url($instructor_link) . '" class="btn btn-lg btn-primary">' . esc_html($instructor_btn) . '<span class="btn-arrow"></span></a>'; ?>
                     </div>
-                    <?php }
-                if ($instructors) {
-                    $args = array(
-                        'post_type' => 'ecp-team',
-                        'post_status' => 'publish',
-                        'posts_per_page' => 4,
-                        'include'       => $instructors
-                    );
-                    $inst_qry   = new WP_Query($args);
-                    if ($inst_qry->have_posts()) { ?>
+                <?php }
+            if ($instructors) {
+                $args = array(
+                    'post_type' => 'ecp-team',
+                    'post_status' => 'publish',
+                    'posts_per_page' => 4,
+                    'include' => $instructors
+                );
+                $inst_qry = new WP_Query($args);
+                if ($inst_qry->have_posts()) { ?>
                         <div class="team-right">
                             <?php
                             while ($inst_qry->have_posts()) {
                                 $inst_qry->the_post();
-                                $socials        = get_post_meta(get_the_ID(), '_education_center_pro_social', true); //Getting the ID inside the loop
-                                $designation     = get_post_meta(get_the_ID(), '_education_center_pro_designation', true);
-                            ?>
+                                $socials = get_post_meta(get_the_ID(), '_education_center_pro_social', true); //Getting the ID inside the loop
+                                $designation = get_post_meta(get_the_ID(), '_education_center_pro_designation', true);
+                                ?>
                                 <div class="team-single">
                                     <div class="post-thumbnail">
                                         <a href="<?php the_permalink(); ?>">
@@ -1239,27 +1244,29 @@ function education_center_pro_instructor_section($title, $subtitle, $instructor_
                                         <div class="social-wrapper">
                                             <div class="share">
                                                 <!-- <img src="<?php echo get_stylesheet_directory_uri() . '/assets/img/share.png'; ?>" alt=""> -->
-                                                <?php if ($socials) education_center_pro_social_profiles($socials); ?>
+                                                <?php if ($socials)
+                                                    education_center_pro_social_profiles($socials); ?>
                                             </div>
                                         </div>
                                     </div>
-									<div class="teams-details">
-                                    <?php
-										the_title('<a href="' .  esc_url(get_permalink()) . '"> <h3 class="team-title">', '</a></h3>');
-										?>
-										<div class="team-exp">
-											<?php if ($designation) echo esc_html($designation); ?>
-										</div>
-									</div>
+                                    <div class="teams-details">
+                                        <?php
+                                        the_title('<a href="' . esc_url(get_permalink()) . '"> <h3 class="team-title">', '</a></h3>');
+                                        ?>
+                                        <div class="team-exp">
+                                            <?php if ($designation)
+                                                echo esc_html($designation); ?>
+                                        </div>
+                                    </div>
                                 </div>
                             <?php }
                             wp_reset_query();
                             ?>
                         </div>
-                </div>
-        <?php
-                    }
-                } ?>
+                    </div>
+                    <?php
+                }
+            } ?>
         </div>
     </section>
 <?php }
@@ -1271,9 +1278,9 @@ function education_center_pro_customize_register_home_sort($wp_customize)
     $wp_customize->add_section(
         'sort_home_sections',
         array(
-            'title'       => __('Sort Section', 'education-center-pro'),
-            'priority'    => 150,
-            'panel'       => 'frontpage_settings',
+            'title' => __('Sort Section', 'education-center-pro'),
+            'priority' => 150,
+            'panel' => 'frontpage_settings',
         )
     );
 
@@ -1281,7 +1288,7 @@ function education_center_pro_customize_register_home_sort($wp_customize)
     $wp_customize->add_setting(
         'home_sort',
         array(
-            'default'           => array('banner', 'banner-box', 'about', 'counter', 'course-feature', 'featured', 'blocks', 'franchise', 'cta', 'instructor', 'event', 'blog', 'services', 'cta2', 'featured2', 'cta3', 'faq', 'video', 'testimonial', 'partner', 'partner2'),
+            'default' => array('banner', 'banner-box', 'about', 'counter', 'course-feature', 'featured', 'blocks', 'franchise', 'cta', 'instructor', 'event', 'blog', 'services', 'cta2', 'featured2', 'cta3', 'faq', 'video', 'testimonial', 'partner', 'partner2'),
             'sanitize_callback' => 'education_center_pro_sanitize_sortable',
         )
     );
@@ -1291,31 +1298,31 @@ function education_center_pro_customize_register_home_sort($wp_customize)
             $wp_customize,
             'home_sort',
             array(
-                'section'     => 'sort_home_sections',
-                'label'       => __('Sort Sections', 'education-center-pro'),
+                'section' => 'sort_home_sections',
+                'label' => __('Sort Sections', 'education-center-pro'),
                 'description' => __('Sort or toggle Default Homepage page sections.', 'education-center-pro'),
-                'choices'     => array(
-                    'banner'         => __('Banner Section', 'education-center-pro'),
-                    'banner-box'     => __('Banner Box Section', 'education-center-pro'),
-                    'about'          => __('About Section', 'education-center-pro'),
-                    'counter'        => __('Counter Section', 'education-center-pro'),
+                'choices' => array(
+                    'banner' => __('Banner Section', 'education-center-pro'),
+                    'banner-box' => __('Banner Box Section', 'education-center-pro'),
+                    'about' => __('About Section', 'education-center-pro'),
+                    'counter' => __('Counter Section', 'education-center-pro'),
                     'course-feature' => __('Course Feature Section', 'education-center-pro'),
-                    'featured'       => __('Featured Section', 'education-center-pro'),
-                    'blocks'         => __('Blocks Section', 'education-center-pro'),
-                    'franchise'      => __('Franchise Section', 'education-center-pro'),
-                    'cta'            => __('CTA Section', 'education-center-pro'),
-                    'instructor'     => __('Instructors Section', 'education-center-pro'),
-                    'event'          => __('Events Section', 'education-center-pro'),
-                    'blog'           => __('Blog Section', 'education-center-pro'),
-                    'services'       => __('Services Section', 'education-center-pro'),
-                    'cta2'           => __('CTA Two Section', 'education-center-pro'),
-                    'featured2'      => __('Featured Two Section', 'education-center-pro'),
-                    'cta3'           => __('CTA Three Section', 'education-center-pro'),
-                    'faq'            => __('FAQ Section', 'education-center-pro'),
-                    'video'          => __('Featured Video Section', 'education-center-pro'),
-                    'testimonial'    => __('Testimonial Section', 'education-center-pro'),
-                    'partner'        => __('Partner Section', 'education-center-pro'),
-                    'partner2'       => __('Partner Two Section', 'education-center-pro'),
+                    'featured' => __('Featured Section', 'education-center-pro'),
+                    'blocks' => __('Blocks Section', 'education-center-pro'),
+                    'franchise' => __('Franchise Section', 'education-center-pro'),
+                    'cta' => __('CTA Section', 'education-center-pro'),
+                    'instructor' => __('Instructors Section', 'education-center-pro'),
+                    'event' => __('Events Section', 'education-center-pro'),
+                    'blog' => __('Blog Section', 'education-center-pro'),
+                    'services' => __('Services Section', 'education-center-pro'),
+                    'cta2' => __('CTA Two Section', 'education-center-pro'),
+                    'featured2' => __('Featured Two Section', 'education-center-pro'),
+                    'cta3' => __('CTA Three Section', 'education-center-pro'),
+                    'faq' => __('FAQ Section', 'education-center-pro'),
+                    'video' => __('Featured Video Section', 'education-center-pro'),
+                    'testimonial' => __('Testimonial Section', 'education-center-pro'),
+                    'partner' => __('Partner Section', 'education-center-pro'),
+                    'partner2' => __('Partner Two Section', 'education-center-pro'),
                 ),
             )
         )
@@ -1949,7 +1956,7 @@ function multi_media_uploader_meta_box()
 function multi_media_uploader_meta_box_func($post)
 {
     $banner_img = get_post_meta($post->ID, 'post_banner_img', true);
-?>
+    ?>
     <style type="text/css">
         .multi-upload-medias ul li .delete-img {
             position: absolute;
@@ -1986,9 +1993,9 @@ function multi_media_uploader_meta_box_func($post)
     </table>
 
     <script type="text/javascript">
-        jQuery(function($) {
+        jQuery(function ($) {
 
-            $('body').on('click', '.wc_multi_upload_image_button', function(e) {
+            $('body').on('click', '.wc_multi_upload_image_button', function (e) {
                 e.preventDefault();
 
                 var button = $(this),
@@ -1996,14 +2003,14 @@ function multi_media_uploader_meta_box_func($post)
                         title: 'Insert image',
                         button: { text: 'Use this image' },
                         multiple: true
-                    }).on('select', function() {
+                    }).on('select', function () {
 
                         var attachments = custom_uploader.state().get('selection'),
                             attachment_ids = [],
                             i = 0,
                             attech_ids = '';
 
-                        attachments.each(function(attachment) {
+                        attachments.each(function (attachment) {
                             attachment_ids[i] = attachment['id'];
                             attech_ids += ',' + attachment['id'];
 
@@ -2019,7 +2026,7 @@ function multi_media_uploader_meta_box_func($post)
                             i++;
                         });
 
-                        
+
                         var ids = $(button).siblings('.attechments-ids').val();
                         if (ids) {
                             ids = ids + attech_ids;
@@ -2030,10 +2037,10 @@ function multi_media_uploader_meta_box_func($post)
 
                         $(button).siblings('.wc_multi_remove_image_button').show();
                     })
-                    .open();
+                        .open();
             });
 
-            $('body').on('click', '.wc_multi_remove_image_button', function() {
+            $('body').on('click', '.wc_multi_remove_image_button', function () {
                 $(this).hide().prev().val('').prev().addClass('button').html('Add Media');
                 $(this).parent().find('ul').empty();
                 return false;
@@ -2041,12 +2048,12 @@ function multi_media_uploader_meta_box_func($post)
 
         });
 
-        jQuery(document).ready(function($) {
-            $(document).on('click', '.multi-upload-medias ul li i.delete-img', function() {
+        jQuery(document).ready(function ($) {
+            $(document).on('click', '.multi-upload-medias ul li i.delete-img', function () {
                 var ids = [];
                 $(this).parent().remove();
 
-                $('.multi-upload-medias ul li').each(function() {
+                $('.multi-upload-medias ul li').each(function () {
                     ids.push($(this).attr('data-attechment-id'));
                 });
 
@@ -2085,7 +2092,8 @@ function multi_media_uploader_field($name, $value = '')
 // Save Meta Box values.
 add_action('save_post', 'wc_meta_box_save');
 
-function wc_meta_box_save($post_id){
+function wc_meta_box_save($post_id)
+{
     if (defined('DOING_AUTOSAVE') && DOING_AUTOSAVE) {
         return;
     }
@@ -2098,7 +2106,7 @@ function wc_meta_box_save($post_id){
     }
 }
 
-if (!function_exists('education_center_pro_add_category_image')) :
+if (!function_exists('education_center_pro_add_category_image')):
     /**
      * Adding category image
      */
@@ -2109,20 +2117,22 @@ if (!function_exists('education_center_pro_add_category_image')) :
             <input type="hidden" id="category-image-id" name="category-image-id" class="custom_media_url" value="">
             <div id="category-image-wrapper"></div>
             <p>
-                <input type="button" class="button button-secondary ct_tax_media_button" id="ct_tax_media_button" name="ct_tax_media_button" value="<?php esc_attr_e('Add Image', 'education-center-pro'); ?>" />
-                <input type="button" class="button button-secondary ct_tax_media_remove" id="ct_tax_media_remove" name="ct_tax_media_remove" value="<?php esc_attr_e('Remove Image', 'education-center-pro'); ?>" />
+                <input type="button" class="button button-secondary ct_tax_media_button" id="ct_tax_media_button"
+                    name="ct_tax_media_button" value="<?php esc_attr_e('Add Image', 'education-center-pro'); ?>" />
+                <input type="button" class="button button-secondary ct_tax_media_remove" id="ct_tax_media_remove"
+                    name="ct_tax_media_remove" value="<?php esc_attr_e('Remove Image', 'education-center-pro'); ?>" />
             </p>
         </div>
-    <?php
+        <?php
     }
 endif;
 add_action('category_add_form_fields', 'education_center_pro_add_category_image');
 
-if (!function_exists('education_center_pro_save_category_image')) :
+if (!function_exists('education_center_pro_save_category_image')):
     /*
-	* Save the form field
-	* @since 1.0.0
-	*/
+     * Save the form field
+     * @since 1.0.0
+     */
     function education_center_pro_save_category_image($term_id, $tt_id)
     {
         if (isset($_POST['category-image-id']) && '' !== $_POST['category-image-id']) {
@@ -2133,11 +2143,11 @@ if (!function_exists('education_center_pro_save_category_image')) :
 endif;
 add_action('created_category', 'education_center_pro_save_category_image', 10, 2);
 
-if (!function_exists('education_center_pro_update_category_image')) :
+if (!function_exists('education_center_pro_update_category_image')):
     /*
-	* Edit the form field
-	* @since 1.0.0
-	*/
+     * Edit the form field
+     * @since 1.0.0
+     */
     function education_center_pro_update_category_image($term, $taxonomy)
     { ?>
         <tr class="form-field term-group-wrap">
@@ -2153,8 +2163,10 @@ if (!function_exists('education_center_pro_update_category_image')) :
                     <?php } ?>
                 </div>
                 <p>
-                    <input type="button" class="button button-secondary ct_tax_media_button" id="ct_tax_media_button" name="ct_tax_media_button" value="<?php esc_attr_e('Add Image', 'education-center-pro'); ?>" />
-                    <input type="button" class="button button-secondary ct_tax_media_remove" id="ct_tax_media_remove" name="ct_tax_media_remove" value="<?php esc_attr_e('Remove Image', 'education-center-pro'); ?>" />
+                    <input type="button" class="button button-secondary ct_tax_media_button" id="ct_tax_media_button"
+                        name="ct_tax_media_button" value="<?php esc_attr_e('Add Image', 'education-center-pro'); ?>" />
+                    <input type="button" class="button button-secondary ct_tax_media_remove" id="ct_tax_media_remove"
+                        name="ct_tax_media_remove" value="<?php esc_attr_e('Remove Image', 'education-center-pro'); ?>" />
                 </p>
             </td>
         </tr>
@@ -2162,7 +2174,7 @@ if (!function_exists('education_center_pro_update_category_image')) :
 endif;
 add_action('category_edit_form_fields', 'education_center_pro_update_category_image', 10, 2);
 
-if (!function_exists('education_center_pro_updated_category_image')) :
+if (!function_exists('education_center_pro_updated_category_image')):
     /**
      * Updating category image
      */
@@ -2178,7 +2190,7 @@ if (!function_exists('education_center_pro_updated_category_image')) :
 endif;
 add_action('edited_category', 'education_center_pro_updated_category_image', 10, 2);
 
-if (!function_exists('good_looking_blog_pro_load_media')) :
+if (!function_exists('good_looking_blog_pro_load_media')):
     /**
      * Enqueue admin css
      */
@@ -2189,7 +2201,7 @@ if (!function_exists('good_looking_blog_pro_load_media')) :
 endif;
 add_action('admin_enqueue_scripts', 'good_looking_blog_pro_load_media');
 
-if (!function_exists('good_looking_blog_pro_category_image_uploader_script')) :
+if (!function_exists('good_looking_blog_pro_category_image_uploader_script')):
     /**
      * Enqueue image uploader
      */
@@ -2205,25 +2217,30 @@ add_action('admin_footer', 'good_looking_blog_pro_category_image_uploader_script
  */
 function education_center_pro_team_info()
 {
-    $designation    = get_post_meta(get_the_ID(), '_education_center_pro_designation', true);
-    $experience     = get_post_meta(get_the_ID(), '_education_center_pro_experience', true);
-    $email          = get_post_meta(get_the_ID(), '_education_center_pro_email', true);
-    $website        = get_post_meta(get_the_ID(), '_education_center_pro_website', true);
-    $phone          = get_post_meta(get_the_ID(), '_education_center_pro_phone', true);
+    $designation = get_post_meta(get_the_ID(), '_education_center_pro_designation', true);
+    $experience = get_post_meta(get_the_ID(), '_education_center_pro_experience', true);
+    $email = get_post_meta(get_the_ID(), '_education_center_pro_email', true);
+    $website = get_post_meta(get_the_ID(), '_education_center_pro_website', true);
+    $phone = get_post_meta(get_the_ID(), '_education_center_pro_phone', true);
 
     if ($designation || $experience || $email || $website || $phone) {
         $designation_e = (isset($designation) && $designation) ? $designation : '';
-        $experience_e  = (isset($experience) && $experience) ? $experience : '';
-        $email_e       = (isset($email) && $email) ? $email : '';
-        $website_e     = (isset($website) && $website) ? $website : '';
-        $phone_e       = (isset($phone) && $phone) ? $phone : ''; ?>
+        $experience_e = (isset($experience) && $experience) ? $experience : '';
+        $email_e = (isset($email) && $email) ? $email : '';
+        $website_e = (isset($website) && $website) ? $website : '';
+        $phone_e = (isset($phone) && $phone) ? $phone : ''; ?>
         <ul>
             <?php
-            if ($designation_e) echo '<li>' . esc_html__('Role: ', 'education-center-pro') . esc_html($designation_e) . '</li>';
-            if ($experience_e) echo '<li>' . esc_html__('Experience: ', 'education-center-pro') . esc_html($experience_e) . '</li>';
-            if ($email_e) echo '<li><a href="' . esc_url('mailto:' . sanitize_email($email_e)) . '">' . esc_html__('Email: ', 'education-center-pro') . esc_html($email_e) . '</a></li>';
-            if ($website_e) echo '<li><a href="' . esc_url($website_e) . '">' . esc_html__('Website: ', 'education-center-pro') . esc_html($website_e) . '</a></li>';
-            if ($phone_e) echo '<li><a href="' . esc_url('tel:' . preg_replace('/[^\d+]/', '', $phone_e)) . '">' . esc_html__('Phone: ', 'education-center-pro') . esc_html($phone_e) . '</a></li>';
+            if ($designation_e)
+                echo '<li>' . esc_html__('Role: ', 'education-center-pro') . esc_html($designation_e) . '</li>';
+            if ($experience_e)
+                echo '<li>' . esc_html__('Experience: ', 'education-center-pro') . esc_html($experience_e) . '</li>';
+            if ($email_e)
+                echo '<li><a href="' . esc_url('mailto:' . sanitize_email($email_e)) . '">' . esc_html__('Email: ', 'education-center-pro') . esc_html($email_e) . '</a></li>';
+            if ($website_e)
+                echo '<li><a href="' . esc_url($website_e) . '">' . esc_html__('Website: ', 'education-center-pro') . esc_html($website_e) . '</a></li>';
+            if ($phone_e)
+                echo '<li><a href="' . esc_url('tel:' . preg_replace('/[^\d+]/', '', $phone_e)) . '">' . esc_html__('Phone: ', 'education-center-pro') . esc_html($phone_e) . '</a></li>';
             ?>
         </ul>
     <?php }
@@ -2263,11 +2280,13 @@ function nsta_main_courses_shortcode_details_callback()
     ?>
 
     <div class="clearfix">
-        <label class="bold-label float-left input_label" for="nm_course_shortcode"><?php esc_html_e('Courses Form Shortcode', 'education-center-pro'); ?></label>
-        <div class="below_row_input float-left"><input type="text" id="nm_course_shortcode" name="nm_course_shortcode" value="<?php echo esc_attr($short_code); ?>" /></div>
+        <label class="bold-label float-left input_label"
+            for="nm_course_shortcode"><?php esc_html_e('Courses Form Shortcode', 'education-center-pro'); ?></label>
+        <div class="below_row_input float-left"><input type="text" id="nm_course_shortcode" name="nm_course_shortcode"
+                value="<?php echo esc_attr($short_code); ?>" /></div>
     </div>
 
-<?php
+    <?php
 }
 
 function nsta_main_courses_save_meta($post_id)
@@ -2282,14 +2301,15 @@ function nsta_main_courses_save_meta($post_id)
     }
 
     if (isset($_POST['post_type'])) {
-        if (!current_user_can('edit_post', $post_id)) return;
+        if (!current_user_can('edit_post', $post_id))
+            return;
     }
 
     if (!isset($_POST['nm_course_shortcode']))
         return;
 
     // Sanitize user input.
-    $course_shortcode   = isset($_POST['nm_course_shortcode']) ? sanitize_text_field($_POST['nm_course_shortcode']) : '';
+    $course_shortcode = isset($_POST['nm_course_shortcode']) ? sanitize_text_field($_POST['nm_course_shortcode']) : '';
 
     // Update the meta field in the database.
     update_post_meta($post_id, '_nsta_main_courses_shortcode', $course_shortcode);
@@ -2298,12 +2318,13 @@ add_action('save_post', 'nsta_main_courses_save_meta');
 
 function nsta_main_courses_shortcode()
 {
-    $shortcode  = get_theme_mod('courses_form_shortcode');
+    $shortcode = get_theme_mod('courses_form_shortcode');
     $short_code = get_post_meta(get_the_ID(), '_nsta_main_courses_shortcode', true);
     if ($short_code) {
         echo do_shortcode($short_code);
     } else {
-        if ($shortcode) echo do_shortcode($shortcode);
+        if ($shortcode)
+            echo do_shortcode($shortcode);
     }
 }
 add_action('tutor_course/single/after/sidebar', 'nsta_main_courses_shortcode');
@@ -2312,83 +2333,86 @@ function nsta_main_tutor_lms_social_share()
 {
     $icons = array(
         'facebook' => array('share_class' => 's_facebook', 'icon_html' => '<i class="tutor-icon-facebook"></i>'),
-        'twitter'  => array('share_class' => 's_twitter', 'icon_html' => '<i class="tutor-icon-twitter"></i>'),
+        'twitter' => array('share_class' => 's_twitter', 'icon_html' => '<i class="tutor-icon-twitter"></i>'),
         'linkedin' => array('share_class' => 's_linkedin', 'icon_html' => '<i class="tutor-icon-linkedin"></i>'),
-        'gmail'   => array('share_class' => 's_gmail', 'icon_html' => '<i class="tutor-icon-gmail"></i>'),
+        'gmail' => array('share_class' => 's_gmail', 'icon_html' => '<i class="tutor-icon-gmail"></i>'),
     );
     return $icons;
 }
 add_filter('tutor_social_share_icons', 'nsta_main_tutor_lms_social_share');
 
-function custom_translation_callback( $translated_text, $text, $domain ) {
-    if ( $text === 'Start Learning' && $domain === 'tutor' ) {
-		$translated_text = 'Read more';
+function custom_translation_callback($translated_text, $text, $domain)
+{
+    if ($text === 'Start Learning' && $domain === 'tutor') {
+        $translated_text = 'Read more';
     }
-	if ( $text === 'Enroll Course' && $domain === 'tutor' ) {
+    if ($text === 'Enroll Course' && $domain === 'tutor') {
         $translated_text = 'Read more';
     }
     return $translated_text;
 }
-add_filter( 'gettext', 'custom_translation_callback', 10, 3 );
+add_filter('gettext', 'custom_translation_callback', 10, 3);
 
 
 
 // Load jQuery early on the frontend
 add_action('wp_enqueue_scripts', function () {
-    if (!is_admin()) { wp_enqueue_script('jquery'); }
+    if (!is_admin()) {
+        wp_enqueue_script('jquery');
+    }
 }, 1);
 
 // Accessibility fixes: aria-labels, alt text, link names
 add_action('wp_footer', function () { ?>
-<script>
-document.addEventListener('DOMContentLoaded', function () {
-  const set = (sel, label) =>
-    document.querySelectorAll(sel).forEach(el => {
-      if (!el.getAttribute('aria-label')) el.setAttribute('aria-label', label);
-    });
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const set = (sel, label) =>
+                document.querySelectorAll(sel).forEach(el => {
+                    if (!el.getAttribute('aria-label')) el.setAttribute('aria-label', label);
+                });
 
-  // Header controls
-  set('button.search', 'Open site search');
-  set('button.close', 'Close search');
-  set('button.menu-toggle, button.menu-toggle-btn, .menu-toggle', 'Toggle menu');
+            // Header controls
+            set('button.search', 'Open site search');
+            set('button.close', 'Close search');
+            set('button.menu-toggle, button.menu-toggle-btn, .menu-toggle', 'Toggle menu');
 
-  // Fallback alt text (only where truly missing)
-  document.querySelectorAll('img:not([alt])').forEach(img => {
-    const title = img.getAttribute('title') || '';
-    if (title.trim()) { img.setAttribute('alt', title.trim()); }
-    else {
-      const src = (img.getAttribute('data-src') || img.getAttribute('src') || '').split('/').pop();
-      const guess = src.replace(/\.[a-z0-9]+$/i,'').replace(/[-_]+/g,' ').trim();
-      img.setAttribute('alt', guess || 'Image');
-    }
-  });
+            // Fallback alt text (only where truly missing)
+            document.querySelectorAll('img:not([alt])').forEach(img => {
+                const title = img.getAttribute('title') || '';
+                if (title.trim()) { img.setAttribute('alt', title.trim()); }
+                else {
+                    const src = (img.getAttribute('data-src') || img.getAttribute('src') || '').split('/').pop();
+                    const guess = src.replace(/\.[a-z0-9]+$/i, '').replace(/[-_]+/g, ' ').trim();
+                    img.setAttribute('alt', guess || 'Image');
+                }
+            });
 
-  // Links without discernible text (social icons, “#” links, thumbnails)
-  document.querySelectorAll('a[href]').forEach(link => {
-    const hasText = link.textContent.trim().length > 0;
-    const hasAria = !!link.getAttribute('aria-label');
-    if (!hasText && !hasAria) {
-      const img = link.querySelector('img[alt]');
-      if (img && img.alt.trim()) { link.setAttribute('aria-label', img.alt.trim()); return; }
+            // Links without discernible text (social icons, “#” links, thumbnails)
+            document.querySelectorAll('a[href]').forEach(link => {
+                const hasText = link.textContent.trim().length > 0;
+                const hasAria = !!link.getAttribute('aria-label');
+                if (!hasText && !hasAria) {
+                    const img = link.querySelector('img[alt]');
+                    if (img && img.alt.trim()) { link.setAttribute('aria-label', img.alt.trim()); return; }
 
-      const href = link.href;
-      if (/facebook\.com/i.test(href)) link.setAttribute('aria-label', 'Visit us on Facebook');
-      else if (/instagram\.com/i.test(href)) link.setAttribute('aria-label', 'Visit us on Instagram');
-      else if (/linkedin\.com/i.test(href)) link.setAttribute('aria-label', 'Visit us on LinkedIn');
-      else if (/(^|\/\/)x\.com/i.test(href) || /twitter\.com/i.test(href)) link.setAttribute('aria-label', 'Visit us on Twitter/X');
-      else if (/vimeo\.com/i.test(href)) link.setAttribute('aria-label', 'Play video');
-      else if (href === '#' || href.endsWith('/#')) link.setAttribute('aria-label', 'Open link');
-      else {
-        try {
-          const u = new URL(href);
-          const slug = (u.pathname.split('/').filter(Boolean).pop() || '').replace(/[-_]+/g,' ').trim();
-          if (slug) link.setAttribute('aria-label', slug.charAt(0).toUpperCase() + slug.slice(1));
-        } catch(e){}
-      }
-    }
-  });
-});
-</script>
+                    const href = link.href;
+                    if (/facebook\.com/i.test(href)) link.setAttribute('aria-label', 'Visit us on Facebook');
+                    else if (/instagram\.com/i.test(href)) link.setAttribute('aria-label', 'Visit us on Instagram');
+                    else if (/linkedin\.com/i.test(href)) link.setAttribute('aria-label', 'Visit us on LinkedIn');
+                    else if (/(^|\/\/)x\.com/i.test(href) || /twitter\.com/i.test(href)) link.setAttribute('aria-label', 'Visit us on Twitter/X');
+                    else if (/vimeo\.com/i.test(href)) link.setAttribute('aria-label', 'Play video');
+                    else if (href === '#' || href.endsWith('/#')) link.setAttribute('aria-label', 'Open link');
+                    else {
+                        try {
+                            const u = new URL(href);
+                            const slug = (u.pathname.split('/').filter(Boolean).pop() || '').replace(/[-_]+/g, ' ').trim();
+                            if (slug) link.setAttribute('aria-label', slug.charAt(0).toUpperCase() + slug.slice(1));
+                        } catch (e) { }
+                    }
+                }
+            });
+        });
+    </script>
 <?php }, 99);
 
 // Add aria-labels to social links automatically
@@ -2410,122 +2434,140 @@ add_filter('walker_nav_menu_start_el', function ($item_output, $item, $depth, $a
 
 
 // functions.php
-function nsta_accessibility_fixes() {
+function nsta_accessibility_fixes()
+{
     ?>
     <script>
-    (function () {
-      function applyA11yLabels() {
-        var isMobile = window.matchMedia('(max-width: 991px)').matches;
+        (function () {
+            function applyA11yLabels() {
+                var isMobile = window.matchMedia('(max-width: 991px)').matches;
 
-        var btnMain = document.querySelector('button.toggle-btn.toggle-main');
-        var btnOff  = document.querySelector('button.toggle-btn.toggle-off');
+                var btnMain = document.querySelector('button.toggle-btn.toggle-main');
+                var btnOff = document.querySelector('button.toggle-btn.toggle-off');
 
-        if (btnMain) {
-          if (isMobile) {
-            var menu = document.querySelector('#primary-menu');
-            if (menu && !btnMain.getAttribute('aria-controls')) {
-              btnMain.setAttribute('aria-controls', 'primary-menu');
-            }
-            btnMain.setAttribute('aria-label', 'Open menu');
-            btnMain.setAttribute('aria-expanded', 'false');
-          } else {
-            btnMain.removeAttribute('aria-label');
-            btnMain.removeAttribute('aria-expanded');
-            btnMain.removeAttribute('aria-controls');
-          }
-        }
-
-        if (btnOff) {
-          if (isMobile) {
-            btnOff.setAttribute('aria-label', 'Close menu');
-            btnOff.setAttribute('aria-expanded', 'true');
-          } else {
-            btnOff.removeAttribute('aria-label');
-            btnOff.removeAttribute('aria-expanded');
-          }
-        }
-
-        document.querySelectorAll('ul#primary-menu li.menu-item > button.angle-down').forEach(function (btn, idx) {
-          if (isMobile) {
-            var sub = btn.closest('li.menu-item')?.querySelector('ul.sub-menu');
-            if (sub) {
-              var id = sub.id || ('submenu-' + idx);
-              sub.id = id;
-              btn.setAttribute('aria-controls', id);
-            }
-            btn.setAttribute('aria-label', 'Expand submenu');
-            if (!btn.hasAttribute('aria-expanded')) btn.setAttribute('aria-expanded', 'false');
-          } else {
-            btn.removeAttribute('aria-label');
-            btn.removeAttribute('aria-controls');
-            btn.removeAttribute('aria-expanded');
-          }
-        });
-
-        var footerLink = document.querySelector('div.container div.footer-div div.right > a[href^="https://ecommercesolutionhub.com"]');
-        if (footerLink) {
-          if (isMobile) {
-            footerLink.setAttribute('aria-label', 'Visit eCommerce Solution Hub (opens in new tab)');
-            footerLink.setAttribute('rel', 'noopener');
-          }
-        }
-      }
-
-      function wireToggles() {
-        ['button.toggle-btn.toggle-main', 'button.toggle-btn.toggle-off',
-         'ul#primary-menu li.menu-item > button.angle-down'
-        ].forEach(function (sel) {
-          document.querySelectorAll(sel).forEach(function (btn) {
-            btn.addEventListener('click', function () {
-              if (window.matchMedia('(max-width: 991px)').matches) {
-                var expanded = btn.getAttribute('aria-expanded');
-                if (expanded !== null) {
-                  btn.setAttribute('aria-expanded', expanded === 'true' ? 'false' : 'true');
+                if (btnMain) {
+                    if (isMobile) {
+                        var menu = document.querySelector('#primary-menu');
+                        if (menu && !btnMain.getAttribute('aria-controls')) {
+                            btnMain.setAttribute('aria-controls', 'primary-menu');
+                        }
+                        btnMain.setAttribute('aria-label', 'Open menu');
+                        btnMain.setAttribute('aria-expanded', 'false');
+                    } else {
+                        btnMain.removeAttribute('aria-label');
+                        btnMain.removeAttribute('aria-expanded');
+                        btnMain.removeAttribute('aria-controls');
+                    }
                 }
-              }
-            }, { passive: true });
-          });
-        });
-      }
 
-      document.addEventListener('DOMContentLoaded', function () {
-        applyA11yLabels();
-        wireToggles();
-      });
-      window.addEventListener('resize', applyA11yLabels);
-    })();
+                if (btnOff) {
+                    if (isMobile) {
+                        btnOff.setAttribute('aria-label', 'Close menu');
+                        btnOff.setAttribute('aria-expanded', 'true');
+                    } else {
+                        btnOff.removeAttribute('aria-label');
+                        btnOff.removeAttribute('aria-expanded');
+                    }
+                }
+
+                document.querySelectorAll('ul#primary-menu li.menu-item > button.angle-down').forEach(function (btn, idx) {
+                    if (isMobile) {
+                        var sub = btn.closest('li.menu-item')?.querySelector('ul.sub-menu');
+                        if (sub) {
+                            var id = sub.id || ('submenu-' + idx);
+                            sub.id = id;
+                            btn.setAttribute('aria-controls', id);
+                        }
+                        btn.setAttribute('aria-label', 'Expand submenu');
+                        if (!btn.hasAttribute('aria-expanded')) btn.setAttribute('aria-expanded', 'false');
+                    } else {
+                        btn.removeAttribute('aria-label');
+                        btn.removeAttribute('aria-controls');
+                        btn.removeAttribute('aria-expanded');
+                    }
+                });
+
+                var footerLink = document.querySelector('div.container div.footer-div div.right > a[href^="https://ecommercesolutionhub.com"]');
+                if (footerLink) {
+                    if (isMobile) {
+                        footerLink.setAttribute('aria-label', 'Visit eCommerce Solution Hub (opens in new tab)');
+                        footerLink.setAttribute('rel', 'noopener');
+                    }
+                }
+            }
+
+            function wireToggles() {
+                ['button.toggle-btn.toggle-main', 'button.toggle-btn.toggle-off',
+                    'ul#primary-menu li.menu-item > button.angle-down'
+                ].forEach(function (sel) {
+                    document.querySelectorAll(sel).forEach(function (btn) {
+                        btn.addEventListener('click', function () {
+                            if (window.matchMedia('(max-width: 991px)').matches) {
+                                var expanded = btn.getAttribute('aria-expanded');
+                                if (expanded !== null) {
+                                    btn.setAttribute('aria-expanded', expanded === 'true' ? 'false' : 'true');
+                                }
+                            }
+                        }, { passive: true });
+                    });
+                });
+            }
+
+            document.addEventListener('DOMContentLoaded', function () {
+                applyA11yLabels();
+                wireToggles();
+            });
+            window.addEventListener('resize', applyA11yLabels);
+        })();
     </script>
     <?php
 }
 add_action('wp_footer', 'nsta_accessibility_fixes');  // ✅ loads in footer, async-safe
 
 // --- Defer almost all JS to cut TBT (Central only) ---
-add_filter('script_loader_tag', function($tag, $handle, $src){
-  $exclude = [
-    'jquery','jquery-core','jquery-migrate', // keep base jQuery in order
-    'gtm','gtag','google-gtagjs','monsterinsights-frontend', // analytics
-    'recaptcha','google-recaptcha','wpcf7-recaptcha','contact-form-7','wpcf7','wpforms' // forms/captcha
-  ];
-  foreach ($exclude as $needle){ if (stripos($handle,$needle)!==false) return $tag; }
-  if (strpos($tag,' defer ')===false) $tag = str_replace(' src', ' defer src', $tag);
-  return $tag;
+add_filter('script_loader_tag', function ($tag, $handle, $src) {
+    if (is_admin())
+        return $tag;
+    $exclude = [
+        'jquery',
+        'jquery-core',
+        'jquery-migrate', // keep base jQuery in order
+        'gtm',
+        'gtag',
+        'google-gtagjs',
+        'monsterinsights-frontend', // analytics
+        'recaptcha',
+        'google-recaptcha',
+        'wpcf7-recaptcha',
+        'contact-form-7',
+        'wpcf7',
+        'wpforms', // forms/captcha
+        'moment'
+    ];
+    foreach ($exclude as $needle) {
+        if (stripos($handle, $needle) !== false)
+            return $tag;
+    }
+    if (strpos($tag, ' defer ') === false)
+        $tag = str_replace(' src', ' defer src', $tag);
+    return $tag;
 }, 10, 3);
 
 // Kill classic WP bloat
-remove_action('wp_head','print_emoji_detection_script',7);
-remove_action('wp_print_styles','print_emoji_styles');
-add_action('init', function(){
-  remove_action('wp_head','wp_oembed_add_discovery_links');
-  remove_action('wp_head','rest_output_link_wp_head');
-  remove_action('wp_head','wlwmanifest_link');
-  remove_action('wp_head','rsd_link');
+remove_action('wp_head', 'print_emoji_detection_script', 7);
+remove_action('wp_print_styles', 'print_emoji_styles');
+add_action('init', function () {
+    remove_action('wp_head', 'wp_oembed_add_discovery_links');
+    remove_action('wp_head', 'rest_output_link_wp_head');
+    remove_action('wp_head', 'wlwmanifest_link');
+    remove_action('wp_head', 'rsd_link');
 });
 
 // Drop jQuery Migrate (faster parse). Re-enable if anything breaks.
-add_action('wp_default_scripts', function($s){
-  if (!is_admin() && isset($s->registered['jquery'])) {
-    $s->registered['jquery']->deps = array_diff($s->registered['jquery']->deps, ['jquery-migrate']);
-  }
+add_action('wp_default_scripts', function ($s) {
+    if (!is_admin() && isset($s->registered['jquery'])) {
+        $s->registered['jquery']->deps = array_diff($s->registered['jquery']->deps, ['jquery-migrate']);
+    }
 });
 
 
@@ -2533,22 +2575,24 @@ add_action('wp_default_scripts', function($s){
 
 /* CENTRAL — Home hero LCP + CLS (covers <img> and CSS bg) */
 
-function _central_only_host_guard() {
-  $host = wp_parse_url( home_url(), PHP_URL_HOST );
-  return ( strpos( $host, 'central.nsta.edu.au' ) !== false );
+function _central_only_host_guard()
+{
+    $host = wp_parse_url(home_url(), PHP_URL_HOST);
+    return (strpos($host, 'central.nsta.edu.au') !== false);
 }
 
 /** A) Preload hero (works even if hero is CSS background) + reserve space */
-add_action('wp_head', function(){
-  if ( ! _central_only_host_guard() || ! is_front_page() ) return;
+add_action('wp_head', function () {
+    if (!_central_only_host_guard() || !is_front_page())
+        return;
 
-  // Home hero image (provided)
-  $hero_url = 'https://central.nsta.edu.au/wp-content/uploads/2025/08/NSTA-Central-About-us-page-Banner-.png';
+    // Home hero image (provided)
+    $hero_url = 'https://central.nsta.edu.au/wp-content/uploads/2025/08/NSTA-Central-About-us-page-Banner-.png';
 
-  printf('<link rel="preload" as="image" href="%s">', esc_url($hero_url));
+    printf('<link rel="preload" as="image" href="%s">', esc_url($hero_url));
 
-  // Reserve aspect-ratio to stop CLS for both img and background heroes
-  echo '<style>
+    // Reserve aspect-ratio to stop CLS for both img and background heroes
+    echo '<style>
     .home .wp-custom-header img,
     .home .header-hero img,
     .home .hero img,
@@ -2558,53 +2602,58 @@ add_action('wp_head', function(){
 }, 1);
 
 /** B) If hero is an <img>, mark it as high priority + skip lazy */
-add_filter('wp_get_attachment_image_attributes', function($attr, $att, $size){
-  if ( ! _central_only_host_guard() || ! is_front_page() ) return $attr;
+add_filter('wp_get_attachment_image_attributes', function ($attr, $att, $size) {
+    if (!_central_only_host_guard() || !is_front_page())
+        return $attr;
 
-  $classes = isset($attr['class']) ? $attr['class'] : '';
-  if (preg_match('/(hero|banner|header|wp-custom-header)/i', $classes)) {
-    $attr['loading']       = 'eager';
-    $attr['fetchpriority'] = 'high';
-    $attr['decoding']      = 'async';
-    $attr['class']         = trim($classes . ' skip-lazy');
-    $attr['data-no-lazy']  = '1'; // many lazyload plugins respect this
-  }
-  return $attr;
+    $classes = isset($attr['class']) ? $attr['class'] : '';
+    if (preg_match('/(hero|banner|header|wp-custom-header)/i', $classes)) {
+        $attr['loading'] = 'eager';
+        $attr['fetchpriority'] = 'high';
+        $attr['decoding'] = 'async';
+        $attr['class'] = trim($classes . ' skip-lazy');
+        $attr['data-no-lazy'] = '1'; // many lazyload plugins respect this
+    }
+    return $attr;
 }, 10, 3);
 
 /** A) Hero image from Custom Header – make it LCP-friendly on home */
 add_filter('get_header_image_tag', function ($html) {
-  if (!function_exists('_central_only_host_guard') || !_central_only_host_guard()) return $html; // safety
-  if (!is_front_page()) return $html; // only homepage
-  if (strpos($html, 'fetchpriority') === false) {
-    // add exactly once, to the first <img ...>
-    $html = preg_replace(
-      '/<img\b/',
-      '<img loading="eager" fetchpriority="high" decoding="async" class="skip-lazy" data-no-lazy="1"',
-      $html,
-      1
-    );
-  }
-  return $html;
+    if (!function_exists('_central_only_host_guard') || !_central_only_host_guard())
+        return $html; // safety
+    if (!is_front_page())
+        return $html; // only homepage
+    if (strpos($html, 'fetchpriority') === false) {
+        // add exactly once, to the first <img ...>
+        $html = preg_replace(
+            '/<img\b/',
+            '<img loading="eager" fetchpriority="high" decoding="async" class="skip-lazy" data-no-lazy="1"',
+            $html,
+            1
+        );
+    }
+    return $html;
 }, 10, 1);
 
 /** B) Preconnect for Google Fonts (single copy) */
 add_action('wp_head', function () {
-  if (!function_exists('_central_only_host_guard') || !_central_only_host_guard()) return; // safety
-  echo '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>' . "\n";
-  echo '<link rel="preconnect" href="https://fonts.googleapis.com">' . "\n";
-  // tiny bonus: cheap fallbacks for older browsers/DNS
-  echo '<link rel="dns-prefetch" href="https://fonts.gstatic.com">' . "\n";
-  echo '<link rel="dns-prefetch" href="https://fonts.googleapis.com">' . "\n";
+    if (!function_exists('_central_only_host_guard') || !_central_only_host_guard())
+        return; // safety
+    echo '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>' . "\n";
+    echo '<link rel="preconnect" href="https://fonts.googleapis.com">' . "\n";
+    // tiny bonus: cheap fallbacks for older browsers/DNS
+    echo '<link rel="dns-prefetch" href="https://fonts.gstatic.com">' . "\n";
+    echo '<link rel="dns-prefetch" href="https://fonts.googleapis.com">' . "\n";
 }, 0);
 
 /** C) Force display=swap on all Google Fonts requests */
 add_filter('style_loader_src', function ($src) {
-  if (!function_exists('_central_only_host_guard') || !_central_only_host_guard()) return $src; // safety
-  if (strpos($src, 'fonts.googleapis.com') !== false && strpos($src, 'display=swap') === false) {
-    $src .= (strpos($src, '?') === false ? '?' : '&') . 'display=swap';
-  }
-  return $src;
+    if (!function_exists('_central_only_host_guard') || !_central_only_host_guard())
+        return $src; // safety
+    if (strpos($src, 'fonts.googleapis.com') !== false && strpos($src, 'display=swap') === false) {
+        $src .= (strpos($src, '?') === false ? '?' : '&') . 'display=swap';
+    }
+    return $src;
 }, 10);
 
 /**
@@ -2636,3 +2685,12 @@ add_action('template_redirect', function () {
         return $html;
     });
 });
+
+/**
+ * Fix "moment is not defined" error in wp-admin
+ */
+function nsta_enqueue_moment_admin()
+{
+    wp_enqueue_script('moment');
+}
+add_action('admin_enqueue_scripts', 'nsta_enqueue_moment_admin');
